@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hit & Fix - GUI</title>
+
+    <style>
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            width: 800px;
+            height: 500px;
+            background: black;
+            position: relative;
+            border: 3px solid white;
+            overflow: hidden;
+        }
+
+        /* Paddle */
+        .paddle {
+            width: 120px;
+            height: 15px;
+            background: white;
+            position: absolute;
+            bottom: 20px;
+            left: 340px;
+            border-radius: 10px;
+        }
+
+        /* Ball */
+        .ball {
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 50px;
+            left: 390px;
+        }
+
+        /* Bricks */
+        .bricks {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            display: grid;
+            grid-template-columns: repeat(8, 90px);
+        }
+
+        .brick {
+            width: 80px;
+            height: 25px;
+            background: yellow;
+            margin: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+        <div class="ball"></div>
+        <div class="paddle"></div>
+        <div class="bricks" id="bricks"></div>
+    </div>
+
+    <script>
+        const bricksContainer = document.getElementById("bricks");
+
+        const rows = 5;
+        const cols = 8;
+
+        for (let i = 0; i < rows * cols; i++) {
+            const brick = document.createElement("div");
+            brick.classList.add("brick");
+            bricksContainer.appendChild(brick);
+        }
+    </script>
+
+</body>
+</html>
